@@ -1,0 +1,17 @@
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Go build / test artifacts
+*.exe
+*.test
+*.out
+coverage.*
+
+# Example binary
+/examples/tcpproxy/tcpproxy

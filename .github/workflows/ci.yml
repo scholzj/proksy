@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # proksy builds against a local checkout of the protocol library via a `replace`
+      # directive (../go-kafka-generator/go-kafka-protocol), so both repos must sit as
+      # siblings in the workspace.
+      - name: Check out proksy
+        uses: actions/checkout@v4
+        with:
+          path: proksy
+
+      - name: Check out go-kafka-protocol
+        uses: actions/checkout@v4
+        with:
+          repository: scholzj/go-kafka-protocol-generator
+          path: go-kafka-generator
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache-dependency-path: proksy/go.sum
+
+      - name: Build
+        working-directory: proksy
+        run: go build ./...
+
+      - name: Vet
+        working-directory: proksy
+        run: go vet ./...
+
+      - name: Test
+        working-directory: proksy
+        run: go test -race ./...
