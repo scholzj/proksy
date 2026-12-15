@@ -17,20 +17,20 @@ jobs:
       # directive (../go-kafka-generator/go-kafka-protocol), so both repos must sit as
       # siblings in the workspace.
       - name: Check out proksy
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: proksy
 
       - name: Check out go-kafka-protocol
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: scholzj/go-kafka-protocol-generator
           path: go-kafka-generator
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
-          go-version: '1.25'
+          go-version-file: proksy/go.mod
           cache-dependency-path: proksy/go.sum
 
       - name: Build
