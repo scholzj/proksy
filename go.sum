@@ -1,4 +1,4 @@
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-github.com/scholzj/go-kafka-protocol v0.0.4 h1:x2DYkhJ619mUEsP9/e1D1QG/ykwQC8n47NlqUCpzsHk=
-github.com/scholzj/go-kafka-protocol v0.0.4/go.mod h1:5A/liM02deqyur7XYmBFQu/ETZACtSLrETJDQlvDJL4=
+github.com/scholzj/go-kafka-protocol v0.0.5 h1:mYHCTCvwwnkrpHZVzSMtU0KfVxgzxyiIxC7zpPjSKIE=
+github.com/scholzj/go-kafka-protocol v0.0.5/go.mod h1:0pYQXvV3/39Lmhw/SbHYFADXmS33T1IPC8M5ZjSNvtQ=
